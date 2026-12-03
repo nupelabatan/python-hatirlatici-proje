@@ -48,3 +48,24 @@ erDiagram
         int kullanici_onayi
     }
 ```
+## 2. Hafta – Proje Geliştirmeleri (03.12.2026)
+
+Bu hafta projenin modüler yapısının geliştirilmesine, doğal dil analizine ve hatırlatma mekanizmasına odaklanılmıştır.
+
+### Gerçekleştirilen Çalışmalar
+
+- **validator.py:** Görev metni, tarih ve saat bilgilerinin doğrulanması için kontrol mekanizması oluşturuldu.
+- **parser.py:** Regex kullanılarak doğal dilde yazılan metinlerden görev, tarih ve saat bilgilerinin çıkarılması için analiz modülü geliştirildi.
+- **scheduler.py:** Hatırlatma zamanı gelen görevlerin kontrol edilmesi ve veritabanındaki görev durumlarının güncellenmesi için zamanlayıcı oluşturuldu.
+- **cli.py:** Kullanıcının terminal üzerinden hatırlatıcı oluşturabileceği, görevleri listeleyebileceği ve hatırlatmaları kontrol edebileceği bir menü hazırlandı.
+- **gelistirme_gunlugu.md:** Haftalık geliştirme süreci dokümante edildi.
+
+### Sonraki Hafta Hedefleri
+
+- Yeni modüllerin ana programa entegre edilmesi.
+- Grafiksel kullanıcı arayüzünün geliştirilmesi.
+- Otomatik hatırlatma mekanizmasının oluşturulması.
+- Kullanıcı onay mekanizmasının eklenmesi.
+- Fonksiyonların ve modüllerin test edilmesi.
+
+Projenin geliştirme süreci devam etmektedir.
