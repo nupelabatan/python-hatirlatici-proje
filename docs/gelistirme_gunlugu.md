@@ -25,3 +25,32 @@ Projenin ikinci haftasında gerçekleştirilen geliştirmeler kayıt altına al�
 ## Mevcut Durum
 
 Yeni Python modülleri oluşturularak GitHub deposuna eklendi. Modüllerin çalışma testleri, grafiksel arayüz entegrasyonu ve otomatik hatırlatma mekanizması sonraki geliştirme aşamalarında tamamlanacaktır.
+## 3. Hafta – 10.12.2026
+
+### Adım 1 – Mevcut Kodların İncelenmesi
+
+Ana program ve grafiksel arayüz dosyaları incelendi. Önceki hafta oluşturulan modüllerle mevcut kodlar arasındaki uyumsuzluklar belirlendi.
+
+### Adım 2 – Ana Program Entegrasyonu
+
+`main.py` dosyası yeniden düzenlendi. Doğal dil analizi, veri doğrulama ve veritabanı modülleri ana programa bağlandı. Gizlilik açısından genel klavye dinleme yerine uygulama içerisinden metin girişi tercih edildi.
+
+### Adım 3 – Grafiksel Arayüzün Güncellenmesi
+
+`gui.py` dosyası güncellendi. Kullanıcı onay pencereleri ve hatırlatma bildirimleri ana uygulamayla uyumlu hale getirildi.
+
+### Adım 4 – Zamanlayıcı Modülünün Geliştirilmesi
+
+`scheduler.py` dosyası yeniden düzenlendi. Tarih formatı kontrolü ve ortak veritabanı kullanımı eklendi.
+
+### Adım 5 – Otomatik Hatırlatma Entegrasyonu
+
+Zamanlayıcı modülü ana programa bağlandı. Uygulama açıkken bekleyen görevlerin 20 saniyelik aralıklarla kontrol edilmesine yönelik mekanizma oluşturuldu.
+
+### Adım 6 – Görev Listeleme
+
+Tkinter Treeview bileşeni kullanılarak bekleyen hatırlatıcıların ana ekranda gösterilmesi ve görev listesinin dinamik olarak güncellenmesi için gerekli kodlar eklendi.
+
+### Mevcut Durum
+
+Temel modüllerin entegrasyonu gerçekleştirildi. Uygulamanın çalışma testleri, görev silme işlemleri, arayüz iyileştirmeleri ve doğal dil analizi geliştirmeleri sonraki çalışma aşamalarında tamamlanacaktır.
