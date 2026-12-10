@@ -69,3 +69,28 @@ Bu hafta projenin modüler yapısının geliştirilmesine, doğal dil analizine 
 - Fonksiyonların ve modüllerin test edilmesi.
 
 Projenin geliştirme süreci devam etmektedir.
+## 3. Hafta – Proje Geliştirmeleri (10.12.2026)
+
+Bu hafta projenin modüler yapısının güçlendirilmesine, ana program entegrasyonuna ve grafiksel kullanıcı arayüzünün geliştirilmesine odaklanılmıştır.
+
+### Gerçekleştirilen Çalışmalar
+
+- Ana program ile doğal dil analizi, veri doğrulama ve veritabanı modülleri entegre edildi.
+- Tkinter tabanlı grafiksel kullanıcı arayüzü oluşturuldu.
+- Kullanıcı onay mekanizması güncellendi.
+- Zamanlayıcı modülü ana programa bağlandı.
+- Uygulama açıkken 20 saniyelik aralıklarla otomatik hatırlatma kontrolü yapacak mekanizma oluşturuldu.
+- Bekleyen görevlerin ana ekranda listelenmesi için gerekli kodlar eklendi.
+- Kullanıcı gizliliğini korumak amacıyla uygulama içi metin girişine geçildi.
+- Geliştirme günlüğü güncellendi.
+
+### Sonraki Geliştirme Hedefleri
+
+- Görev silme ve düzenleme özelliklerinin eklenmesi.
+- Grafiksel kullanıcı arayüzünün iyileştirilmesi.
+- Doğal dil analizinin geliştirilmesi.
+- Birim ve entegrasyon testlerinin gerçekleştirilmesi.
+- Tespit edilen hataların giderilmesi.
+- Projenin teslim sürümünün hazırlanması.
+
+Temel modüllerin entegrasyonu gerçekleştirilmiş olup çalışma testleri henüz tamamlanmamıştır.
