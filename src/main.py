@@ -1,17 +1,19 @@
+
 import tkinter as tk
 from tkinter import messagebox
-from datetime import datetime
 
 from database import VeritabaniYoneticisi
 from parser import metin_analiz
 from validator import gorev_kontrol
 from gui import ArayuzYoneticisi
+from scheduler import HatirlaticiZamanlayici
 
 
 class AkilliHatirlaticiUygulamasi:
 
     def __init__(self):
         self.db = VeritabaniYoneticisi()
+        self.zamanlayici = HatirlaticiZamanlayici(self.db)
 
         self.root = tk.Tk()
         self.root.title("Akıllı Hatırlatıcı Asistanı")
@@ -60,7 +62,9 @@ class AkilliHatirlaticiUygulamasi:
 
         if not gecerli:
             messagebox.showwarning(
-                "Uyarı", mesaj, parent=self.root
+                "Uyarı",
+                mesaj,
+                parent=self.root
             )
             return
 
@@ -80,20 +84,16 @@ class AkilliHatirlaticiUygulamasi:
 
     def zamanlayici_dongusu(self):
         try:
-            simdi = datetime.now()
-            gorevler = self.db.bekleyen_gorevleri_getir()
+            gorevler = (
+                self.zamanlayici.zamani_gelen_gorevleri_getir()
+            )
 
             for g_id, g_metin, g_zaman in gorevler:
-
-                gorev_zamani = datetime.fromisoformat(
-                    g_zaman
+                ArayuzYoneticisi.hatirlatma_bildirimi_goster(
+                    g_metin, g_zaman
                 )
 
-                if gorev_zamani <= simdi:
-                    ArayuzYoneticisi.hatirlatma_bildirimi_goster(
-                        g_metin, g_zaman
-                    )
-                    self.db.gorev_tamamla(g_id)
+                self.db.gorev_tamamla(g_id)
 
         finally:
             self.root.after(
@@ -104,6 +104,7 @@ class AkilliHatirlaticiUygulamasi:
         self.root.after(
             1000, self.zamanlayici_dongusu
         )
+
         self.root.mainloop()
 
 
