@@ -1,12 +1,12 @@
-from database import VeritabaniYoneticisi
-from parser import metin_analiz
-from validator import gorev_kontrol
-from scheduler import HatirlaticiZamanlayici
+from core.database import VeritabaniYoneticisi
+from core.parser import metin_analiz
+from core.validator import gorev_kontrol
+from core.scheduler import HatirlaticiZamanlayici
 
 
 def menu():
     db = VeritabaniYoneticisi()
-    zamanlayici = HatirlaticiZamanlayici()
+    zamanlayici = HatirlaticiZamanlayici(db)
 
     while True:
         print("\nAKILLI HATIRLATICI ASİSTANI")
