@@ -34,6 +34,11 @@ görevlerin unutulmasını önlemek amacıyla geliştirilmiştir.
 - Otomatik zaman kontrolü
 - Kullanıcı onay ve bildirim pencereleri
 - Otomatik test altyapısı
+## Uygulama Ekran Görüntüsü
+
+![Akıllı Hatırlatıcı Asistanı](Ekran%20görüntüsü%202026-12-17%20161132.png)
+
+Uygulamanın ana ekranı ve bekleyen hatırlatıcıların listelenmesi.
 
 ## Kullanılan Teknolojiler
 
