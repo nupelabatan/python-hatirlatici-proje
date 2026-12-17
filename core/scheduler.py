@@ -1,5 +1,5 @@
 from datetime import datetime
-from database import VeritabaniYoneticisi
+from core.database import VeritabaniYoneticisi
 
 
 class HatirlaticiZamanlayici:
