@@ -264,3 +264,7 @@ Kaynak kod geliştirme ve dokümantasyon
 çalışmaları tamamlanmıştır.
 
 Tamamlanma tarihi: 17.12.2026
+## Uygulama Ekran Görüntüsü
+
+![Akıllı Hatırlatıcı Asistanı](docs/ana-ekran.png)
+
