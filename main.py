@@ -2,11 +2,11 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 import sqlite3
 
-from database import VeritabaniYoneticisi
-from parser import metin_analiz
-from validator import gorev_kontrol
-from gui import ArayuzYoneticisi
-from scheduler import HatirlaticiZamanlayici
+from core.database import VeritabaniYoneticisi
+from core.parser import metin_analiz
+from core.validator import gorev_kontrol
+from src.gui import ArayuzYoneticisi
+from core.scheduler import HatirlaticiZamanlayici
 
 
 class AkilliHatirlaticiUygulamasi:
@@ -43,6 +43,7 @@ class AkilliHatirlaticiUygulamasi:
         baslik_alani = tk.Frame(
             self.root, bg="#1E293B"
         )
+
         baslik_alani.pack(fill="x")
 
         tk.Label(
@@ -51,7 +52,7 @@ class AkilliHatirlaticiUygulamasi:
             font=("Arial", 22, "bold"),
             bg="#1E293B",
             fg="white"
-        ).pack(pady=(20, 5))
+        ).pack(pady=(15, 5))
 
         tk.Label(
             baslik_alani,
@@ -59,14 +60,15 @@ class AkilliHatirlaticiUygulamasi:
             font=("Arial", 11),
             bg="#1E293B",
             fg="#CBD5E1"
-        ).pack(pady=(0, 20))
+        ).pack(pady=(0, 15))
 
         # Hatırlatma giriş alanı
         giris_alani = tk.Frame(
             self.root, bg="#F1F5F9"
         )
+
         giris_alani.pack(
-            fill="x", padx=25, pady=15
+            fill="x", padx=25, pady=10
         )
 
         tk.Label(
@@ -81,6 +83,7 @@ class AkilliHatirlaticiUygulamasi:
             giris_alani,
             font=("Arial", 12)
         )
+
         self.metin_alani.pack(
             fill="x", ipady=8, pady=10
         )
@@ -115,8 +118,53 @@ class AkilliHatirlaticiUygulamasi:
             pady=8
         ).pack(anchor="w", pady=10)
 
+        # Durum çubuğu
+        self.durum_metni = tk.StringVar()
+
+        tk.Label(
+            self.root,
+            textvariable=self.durum_metni,
+            bg="#1E293B",
+            fg="white",
+            anchor="w",
+            padx=15,
+            pady=10
+        ).pack(fill="x", side="bottom")
+
+        # İşlem butonları
+        buton_alani = tk.Frame(
+            self.root, bg="#F1F5F9"
+        )
+
+        buton_alani.pack(
+            side="bottom",
+            fill="x",
+            padx=25,
+            pady=10
+        )
+
+        tk.Button(
+            buton_alani,
+            text="Seçili Görevi Sil",
+            command=self.gorev_sil,
+            bg="#DC2626",
+            fg="white",
+            relief="flat",
+            padx=12,
+            pady=7
+        ).pack(side="left", padx=(0, 10))
+
+        tk.Button(
+            buton_alani,
+            text="Listeyi Yenile",
+            command=self.gorevleri_listele,
+            padx=12,
+            pady=7
+        ).pack(side="left")
+
         # Görev sekmeleri
         self.sekmeler = ttk.Notebook(self.root)
+
         self.sekmeler.pack(
             padx=25,
             pady=5,
@@ -145,46 +193,6 @@ class AkilliHatirlaticiUygulamasi:
             tamamlanan_sekme
         )
 
-        # İşlem butonları
-        buton_alani = tk.Frame(
-            self.root, bg="#F1F5F9"
-        )
-        buton_alani.pack(
-            fill="x", padx=25, pady=10
-        )
-
-        tk.Button(
-            buton_alani,
-            text="Seçili Görevi Sil",
-            command=self.gorev_sil,
-            bg="#DC2626",
-            fg="white",
-            relief="flat",
-            padx=12,
-            pady=7
-        ).pack(side="left", padx=(0, 10))
-
-        tk.Button(
-            buton_alani,
-            text="Listeyi Yenile",
-            command=self.gorevleri_listele,
-            padx=12,
-            pady=7
-        ).pack(side="left")
-
-        # Durum çubuğu
-        self.durum_metni = tk.StringVar()
-
-        tk.Label(
-            self.root,
-            textvariable=self.durum_metni,
-            bg="#1E293B",
-            fg="white",
-            anchor="w",
-            padx=15,
-            pady=10
-        ).pack(fill="x", side="bottom")
-
         self.gorevleri_listele()
         self.metin_alani.focus_set()
 
@@ -193,6 +201,7 @@ class AkilliHatirlaticiUygulamasi:
             parent,
             columns=("id", "gorev", "zaman"),
             show="headings",
+            selectmode="browse",
             height=8
         )
 
@@ -203,7 +212,9 @@ class AkilliHatirlaticiUygulamasi:
         tablo.column(
             "id", width=50, anchor="center"
         )
+
         tablo.column("gorev", width=400)
+
         tablo.column(
             "zaman", width=200, anchor="center"
         )
@@ -219,6 +230,7 @@ class AkilliHatirlaticiUygulamasi:
         )
 
         kaydirma.pack(side="right", fill="y")
+
         tablo.pack(
             side="left", fill="both", expand=True
         )
@@ -286,7 +298,8 @@ class AkilliHatirlaticiUygulamasi:
 
         if not gecerli:
             messagebox.showwarning(
-                "Uyarı", mesaj,
+                "Uyarı",
+                mesaj,
                 parent=self.root
             )
             return
